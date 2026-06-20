@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Research Accelerator Kit — AI-Powered Academic Research System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0A1628;
+    --navy2:  #0E1E35;
+    --teal:   #0E8A8A;
+    --accent: #00C9B1;
+    --gold:   #F5A623;
+    --coral:  #E8553D;
+    --purple: #6C3FB5;
+    --blue2:  #1E6FBF;
+    --green:  #2E8B57;
+    --white:  #FFFFFF;
+    --off:    #F0F4F8;
+    --light:  #EEF7F7;
+    --gray1:  #8A9BB0;
+    --gray2:  #2D3D52;
+    --gray3:  #1A2A3E;
+    --code:   #1A1A2E;
+    --font:   'Inter', system-ui, sans-serif;
+    --mono:   'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--navy); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+  /* ── HERO ─────────────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0A1628 0%, #0E2040 50%, #0A2535 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 1.5rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,138,138,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* Subtle grid lines — signature element */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(14,138,138,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,138,138,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-block; background: rgba(0,201,177,0.12); border: 1px solid rgba(0,201,177,0.3);
+    color: var(--accent); font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; padding: .4rem 1rem; border-radius: 2rem;
+    margin-bottom: 1.8rem; position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5.2rem); font-weight: 800; line-height: 1.05;
+    letter-spacing: -.03em; max-width: 800px; position: relative; z-index: 1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(.95rem, 2vw, 1.2rem); color: var(--gray1); max-width: 580px;
+    margin: 0 auto 2.5rem; position: relative; z-index: 1; line-height: 1.7;
+  }
+
+  .hero-price {
+    position: relative; z-index: 1; margin-bottom: 2rem;
+  }
+  .hero-price .amount {
+    font-size: 4rem; font-weight: 900; color: var(--gold); line-height: 1; letter-spacing: -.04em;
+  }
+  .hero-price .was {
+    font-size: .9rem; color: var(--gray1); text-decoration: line-through; margin-left: .5rem;
+  }
+  .hero-price .note { font-size: .85rem; color: var(--gray1); margin-top: .3rem; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: linear-gradient(135deg, var(--teal), #07BDBD);
+    color: var(--white); font-family: var(--font); font-size: 1.05rem; font-weight: 700;
+    padding: 1rem 2.4rem; border-radius: .5rem; text-decoration: none; border: none;
+    cursor: pointer; position: relative; z-index: 1; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 8px 32px rgba(14,138,138,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(14,138,138,.5); }
+  .btn-primary .arrow { font-size: 1.2rem; transition: transform .15s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .hero-guarantee {
+    position: relative; z-index: 1; margin-top: 1rem;
+    font-size: .8rem; color: var(--gray1);
+  }
+  .hero-guarantee span { color: var(--accent); }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+    position: relative; z-index: 1; margin-top: 2.5rem;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    color: var(--gray1); font-size: .78rem; padding: .3rem .75rem; border-radius: 1rem;
+  }
+
+  /* ── SOCIAL PROOF STRIP ───────────────────────────────────────────────── */
+  .proof-strip {
+    background: var(--gray3); border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 2.5rem;
+    flex-wrap: wrap; text-align: center;
+  }
+  .proof-item { display: flex; align-items: center; gap: .5rem; }
+  .proof-icon { font-size: 1.1rem; }
+  .proof-text { font-size: .82rem; color: var(--gray1); }
+  .proof-text strong { color: var(--white); }
+
+  /* ── SECTIONS ─────────────────────────────────────────────────────────── */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.03em;
+    line-height: 1.1; margin-bottom: 1rem; color: var(--white);
+  }
+  .section-body { font-size: 1.05rem; color: var(--gray1); line-height: 1.7; max-width: 620px; }
+
+  /* ── PROBLEM SECTION ──────────────────────────────────────────────────── */
+  .problem { background: var(--navy2); }
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .problem-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: .75rem; padding: 1.4rem;
+  }
+  .problem-card .icon { font-size: 1.6rem; margin-bottom: .8rem; }
+  .problem-card h4 { font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
+  .problem-card p { font-size: .85rem; color: var(--gray1); line-height: 1.6; }
+
+  /* ── MODULES GRID ─────────────────────────────────────────────────────── */
+  .modules-section { background: var(--navy); }
+  .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+  .module-card {
+    border-radius: .75rem; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .2s, border-color .2s;
+  }
+  .module-card:hover { transform: translateY(-3px); border-color: rgba(14,138,138,.4); }
+  .module-card-header {
+    padding: .9rem 1.2rem; display: flex; align-items: center; gap: .75rem;
+  }
+  .module-card-header .num {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em; opacity: .8;
+    text-transform: uppercase;
+  }
+  .module-card-header h3 { font-size: .95rem; font-weight: 700; color: var(--white); }
+  .module-card-body { background: rgba(255,255,255,.03); padding: .9rem 1.2rem; }
+  .module-card-body p { font-size: .83rem; color: var(--gray1); line-height: 1.6; margin-bottom: .6rem; }
+  .best-for {
+    display: inline-block; background: rgba(245,166,35,.15); border: 1px solid rgba(245,166,35,.3);
+    color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; padding: .2rem .6rem; border-radius: .25rem;
+  }
+
+  /* ── PROMPT PREVIEW ───────────────────────────────────────────────────── */
+  .preview-section { background: var(--navy2); }
+  .prompt-showcase { margin-top: 2.5rem; display: grid; gap: 1rem; }
+  .prompt-card {
+    background: var(--code); border: 1px solid rgba(14,138,138,.2); border-radius: .75rem;
+    overflow: hidden;
+  }
+  .prompt-header {
+    background: rgba(14,138,138,.15); border-bottom: 1px solid rgba(14,138,138,.2);
+    padding: .65rem 1rem; display: flex; align-items: center; justify-content: space-between;
+  }
+  .prompt-header .pnum { font-family: var(--mono); font-size: .75rem; color: var(--accent); }
+  .prompt-header .ptag {
+    font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--gold); background: rgba(245,166,35,.12); padding: .15rem .5rem; border-radius: .25rem;
+  }
+  .prompt-title { font-size: .9rem; font-weight: 700; color: var(--white); padding: .75rem 1rem .4rem; }
+  .prompt-purpose { font-size: .78rem; color: var(--teal); padding: 0 1rem .5rem; }
+  .prompt-text {
+    font-family: var(--mono); font-size: .78rem; line-height: 1.6;
+    color: rgba(232,244,248,.85); padding: .75rem 1rem; background: rgba(255,255,255,.02);
+    border-top: 1px solid rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .prompt-example { font-size: .76rem; color: var(--gray1); padding: .6rem 1rem .8rem; font-style: italic; }
+
+  /* ── AI COMPARISON ────────────────────────────────────────────────────── */
+  .compare-section { background: var(--navy); }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: .88rem; }
+  .compare-table th {
+    background: var(--navy2); color: var(--gray1); font-size: .75rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; padding: .75rem 1rem; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .compare-table th:first-child { color: var(--white); }
+  .compare-table td { padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+  .compare-table td:first-child { color: var(--white); font-weight: 600; }
+  .best-badge {
+    display: inline-block; background: rgba(14,138,138,.2); border: 1px solid var(--teal);
+    color: var(--accent); font-size: .7rem; font-weight: 700; padding: .15rem .5rem;
+    border-radius: .25rem; white-space: nowrap;
+  }
+  .ok-badge { color: var(--gray1); font-size: .82rem; }
+  .compare-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,.08); border-radius: .75rem; }
+
+  /* ── CAREER ROADMAP STRIP ─────────────────────────────────────────────── */
+  .roadmap-section { background: var(--navy2); overflow: hidden; }
+  .roadmap-scroll { display: flex; gap: .75rem; margin-top: 2rem; overflow-x: auto; padding-bottom: 1rem; }
+  .roadmap-scroll::-webkit-scrollbar { height: 4px; }
+  .roadmap-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,.05); }
+  .roadmap-scroll::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+  .stage-pill {
+    flex-shrink: 0; border-radius: .6rem; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08); min-width: 200px;
+  }
+  .stage-pill-header { padding: .7rem 1rem; }
+  .stage-pill-header .stage-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+  .stage-pill-header .stage-title { font-size: .9rem; font-weight: 700; color: var(--white); margin-top: .15rem; }
+  .stage-pill-header .stage-years { font-size: .72rem; color: rgba(255,255,255,.5); }
+  .stage-pill-body { background: rgba(0,0,0,.2); padding: .65rem 1rem; font-size: .75rem; color: var(--gray1); line-height: 1.5; }
+
+  /* ── BONUSES ──────────────────────────────────────────────────────────── */
+  .bonuses-section { background: var(--navy); }
+  .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .bonus-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: .7rem; padding: 1.2rem; display: flex; gap: .8rem; align-items: flex-start;
+  }
+  .bonus-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+  .bonus-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); margin-bottom: .2rem; }
+  .bonus-title { font-size: .9rem; font-weight: 700; color: var(--white); margin-bottom: .3rem; }
+  .bonus-desc { font-size: .78rem; color: var(--gray1); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ─────────────────────────────────────────────────────── */
+  .testimonials-section { background: var(--navy2); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .testi-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: .75rem; padding: 1.4rem;
+  }
+  .testi-stars { color: var(--gold); font-size: .9rem; margin-bottom: .75rem; }
+  .testi-quote { font-size: .9rem; color: rgba(255,255,255,.85); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { font-size: .8rem; color: var(--gray1); }
+  .testi-author strong { color: var(--white); }
+
+  /* ── PRICING / CTA ────────────────────────────────────────────────────── */
+  .pricing-section {
+    background: linear-gradient(160deg, #091422 0%, #0A1628 60%, #0E2535 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .pricing-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(14,138,138,.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .price-box {
+    position: relative; z-index: 1; max-width: 540px; margin: 0 auto;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(14,138,138,.3);
+    border-radius: 1.25rem; padding: 2.5rem 2rem; margin-top: 2rem;
+  }
+  .price-box .big-price { font-size: 4.5rem; font-weight: 900; color: var(--gold); letter-spacing: -.05em; line-height: 1; }
+  .price-box .one-time { font-size: .85rem; color: var(--gray1); margin-top: .3rem; margin-bottom: 1.5rem; }
+  .value-list { text-align: left; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: .55rem; }
+  .value-item { display: flex; align-items: flex-start; gap: .6rem; font-size: .88rem; color: rgba(255,255,255,.85); }
+  .value-item .check { color: var(--accent); font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+  .refund-note {
+    margin-top: 1rem; font-size: .78rem; color: var(--gray1);
+    background: rgba(255,255,255,.04); border-radius: .5rem; padding: .6rem 1rem;
+  }
+  .refund-note span { color: var(--accent); }
+
+  /* ── FAQ ──────────────────────────────────────────────────────────────── */
+  .faq-section { background: var(--navy); }
+  .faq-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: .7rem; padding: 1.2rem 1.4rem;
+  }
+  .faq-q { font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+  .faq-a { font-size: .88rem; color: var(--gray1); line-height: 1.65; }
+
+  /* ── FOOTER ───────────────────────────────────────────────────────────── */
+  footer {
+    background: var(--navy2); border-top: 1px solid rgba(255,255,255,.06);
+    text-align: center; padding: 2rem 1.5rem; font-size: .8rem; color: var(--gray1);
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ── STICKY NAV ───────────────────────────────────────────────────────── */
+  .sticky-bar {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: rgba(10,22,40,.92); backdrop-filter: blur(12px);
+    border: 1px solid rgba(14,138,138,.3); border-radius: 3rem;
+    padding: .6rem .6rem .6rem 1.4rem;
+    display: flex; align-items: center; gap: 1rem; z-index: 100;
+    box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    white-space: nowrap;
+  }
+  .sticky-bar .sb-text { font-size: .82rem; color: rgba(255,255,255,.7); }
+  .sticky-bar .sb-price { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
+  .sticky-bar .sb-btn {
+    background: var(--teal); color: var(--white); font-size: .82rem; font-weight: 700;
+    padding: .5rem 1.2rem; border-radius: 2rem; text-decoration: none; border: none; cursor: pointer;
+    transition: background .15s;
+  }
+  .sticky-bar .sb-btn:hover { background: #07BDBD; }
+
+  @media (max-width: 640px) {
+    .sticky-bar { bottom: 1rem; padding: .5rem .5rem .5rem 1rem; font-size: .78rem; }
+    .compare-table { font-size: .78rem; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">Premium Digital Bundle — Updated Complete Edition</span>
+  <h1>Research faster.<br>Write better.<br><span>Publish more.</span></h1>
+  <p class="hero-sub">270+ AI prompts, grant templates, BioPython toolkit, statistical cheat sheet, and career roadmap — everything a PhD student, bioinformatician, or clinical researcher needs, in one 106-page system.</p>
+
+  <div class="hero-price">
+    <div class="amount">$29 <span class="was">$97</span></div>
+    <div class="note">One-time payment · Instant PDF + DOCX download</div>
+  </div>
+
+  <a href="#pricing" class="btn-primary">Get the Complete Kit <span class="arrow">→</span></a>
+  <div class="hero-guarantee">30-day full refund · <span>No questions asked</span></div>
+
+  <div class="hero-tags">
+    <span class="hero-tag">Undergraduates</span>
+    <span class="hero-tag">MSc Researchers</span>
+    <span class="hero-tag">PhD Candidates</span>
+    <span class="hero-tag">Bioinformaticians</span>
+    <span class="hero-tag">Drug Discovery</span>
+    <span class="hero-tag">Clinical Researchers</span>
+    <span class="hero-tag">Postdocs &amp; Faculty</span>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-item"><span class="proof-icon">📄</span><span class="proof-text"><strong>106 pages</strong> of content</span></div>
+  <div class="proof-item"><span class="proof-icon">✨</span><span class="proof-text"><strong>270+</strong> AI prompts</span></div>
+  <div class="proof-item"><span class="proof-icon">🐍</span><span class="proof-text"><strong>30</strong> BioPython code examples</span></div>
+  <div class="proof-item"><span class="proof-icon">💰</span><span class="proof-text"><strong>3</strong> grant templates (NIH · Wellcome · Horizon)</span></div>
+  <div class="proof-item"><span class="proof-icon">🗺️</span><span class="proof-text"><strong>7-stage</strong> career roadmap</span></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Researchers waste 40% of their time on tasks AI could handle in minutes</h2>
+    <p class="section-body">The barrier isn't the AI model — it's knowing exactly what to ask. Most researchers type vague queries and get generic output they can't use. This kit solves that with precision-engineered prompts for every research stage.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">📚</div>
+        <h4>Literature reviews take days</h4>
+        <p>Gap detection, synthesis paragraphs, and search strategy construction done manually when AI could draft them in minutes with the right prompt.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">✍️</div>
+        <h4>Thesis chapters stall</h4>
+        <p>Writer's block, incoherent arguments, and hedging language all solvable with structured prompts — but only if you know the 4-part formula.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📊</div>
+        <h4>Statistics are a black box</h4>
+        <p>Wrong test selection, missing effect sizes, non-APA reporting — every common error preventable with the right decision framework and templates.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">💰</div>
+        <h4>Grant writing feels impossible</h4>
+        <p>NIH Specific Aims, Wellcome Scientific Case, EU Horizon sections — each has a formula. These templates make the structure visible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules-section">
+  <div class="container">
+    <div class="section-label">What's Inside</div>
+    <h2 class="section-title">8 modules + 8 bonus resources</h2>
+    <p class="section-body">Every section has a "Best For" badge so you go straight to what's relevant for your role. Nothing generic — all content is specific to academic research workflows.</p>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(14,138,138,.3), rgba(14,138,138,.1))">
+          <span class="num" style="color: var(--teal)">Module 1</span>
+          <h3>120+ Research AI Prompts</h3>
+        </div>
+        <div class="module-card-body">
+          <p>Literature review, thesis writing, research design, data analysis, and publication — 25 prompts per section, each with purpose, full text, and example use case.</p>
+          <span class="best-for">Best for: All Researchers</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(30,111,191,.3), rgba(30,111,191,.1))">
+          <span class="num" style="color: var(--blue2)">Module 2</span>
+          <h3>7-Step Literature Review System</h3>
+        </div>
+        <div class="module-card-body">
+          <p>From PICO question to synthesis paragraphs — complete professional guide with AI prompts, tools, common mistakes, and example workflows for each step.</p>
+          <span class="best-for">Best for: Undergrads & MSc Students</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(46,139,87,.3), rgba(46,139,87,.1))">
+          <span class="num" style="color: var(--green)">Module 3</span>
+          <h3>BioPython Research Toolkit</h3>
+        </div>
+        <div class="module-card-body">
+          <p>30 production-ready Python code examples: FASTA parsing, BLAST, protein analysis, structural bioinformatics, phylogenetics, and pipeline management.</p>
+          <span class="best-for">Best for: Bioinformaticians</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(14,138,138,.3), rgba(14,138,138,.1))">
+          <span class="num" style="color: var(--teal)">Module 4</span>
+          <h3>Thesis Writing Templates</h3>
+        </div>
+        <div class="module-card-body">
+          <p>Research Proposal, IMRAD Journal Article, and PhD Thesis Chapter Outline — all with detailed guidance notes and professional placeholder text.</p>
+          <span class="best-for">Best for: MSc & PhD Researchers</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(30,111,191,.3), rgba(30,111,191,.1))">
+          <span class="num" style="color: var(--blue2)">Module 5</span>
+          <h3>Research Project Planner</h3>
+        </div>
+        <div class="module-card-body">
+          <p>Notion database structure, spreadsheet layout, and printable weekly planner — 10 tracking areas covering milestones, experiments, publications, and grants.</p>
+          <span class="best-for">Best for: PhD Researchers</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(245,166,35,.3), rgba(245,166,35,.1))">
+          <span class="num" style="color: var(--gold)">Module 6</span>
+          <h3>Grant Writing Templates</h3>
+        </div>
+        <div class="module-card-body">
+          <p>Complete frameworks for NIH R01, Wellcome Trust, and EU Horizon Europe — section-by-section structure with guidance text and common rejection reasons to avoid.</p>
+          <span class="best-for">Best for: Postdocs & Faculty</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(232,85,61,.3), rgba(232,85,61,.1))">
+          <span class="num" style="color: var(--coral)">Module 7</span>
+          <h3>Statistical Cheat Sheet</h3>
+        </div>
+        <div class="module-card-body">
+          <p>Test selection decision table + APA reporting templates for 10 common tests — each with correct format, effect size guidance, and assumption checks.</p>
+          <span class="best-for">Best for: Anyone Doing Statistics</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-card-header" style="background: linear-gradient(135deg, rgba(108,63,181,.3), rgba(108,63,181,.1))">
+          <span class="num" style="color: var(--purple)">Module 8</span>
+          <h3>AI Tools Directory</h3>
+        </div>
+        <div class="module-card-body">
+          <p>50+ tools reviewed and rated across literature search, writing, data analysis, reference management, bioinformatics, and productivity — with researcher-specific tips.</p>
+          <span class="best-for">Best for: Every Researcher Profile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT PREVIEW -->
+<section class="preview-section">
+  <div class="container">
+    <div class="section-label">Sample Prompts</div>
+    <h2 class="section-title">See what's inside</h2>
+    <p class="section-body">Every prompt includes purpose, full text, and a real-world example use case. Replace [BRACKETS] with your topic and use immediately.</p>
+
+    <div class="prompt-showcase">
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="pnum">#004</span>
+          <span class="ptag">Literature Review</span>
+        </div>
+        <div class="prompt-title">Research Gap Detection</div>
+        <div class="prompt-purpose">Purpose: Identify what has not yet been studied in a field.</div>
+        <div class="prompt-text">From these literature summaries, identify: (1) Understudied topics, (2) Overlooked populations, (3) Methodological gaps, (4) Geographic gaps, (5) Three specific research questions to fill these gaps. Summaries: [PASTE]</div>
+        <div class="prompt-example">Example: PhD candidate finds the precise gap that justifies their novel research angle.</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="pnum">#046</span>
+          <span class="ptag">Thesis Writing</span>
+        </div>
+        <div class="prompt-title">Thesis Defense Preparation</div>
+        <div class="prompt-purpose">Purpose: Prepare answers to likely viva or defense questions.</div>
+        <div class="prompt-text">Prepare me for my thesis defense on [TOPIC]. Generate 15 challenging viva questions covering: (1) Conceptual/theoretical questions, (2) Methodological questions, (3) Findings interpretation, (4) Limitations, (5) Contribution to knowledge. For each question, provide a model answer framework.</div>
+        <div class="prompt-example">Example: PhD candidate systematically prepares for their viva examination.</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span class="pnum">#071</span>
+          <span class="ptag">Data Analysis</span>
+        </div>
+        <div class="prompt-title">Statistical Test Selection</div>
+        <div class="prompt-purpose">Purpose: Choose the correct statistical test for a given study design.</div>
+        <div class="prompt-text">Help me select the correct statistical test. Data: (1) RQ: [RQ], (2) Independent variable(s): [TYPE], (3) Dependent variable(s): [TYPE], (4) Number of groups: [N], (5) Design: [BETWEEN/WITHIN], (6) Sample size: [N], (7) Normally distributed? [YES/NO/UNKNOWN]. Recommend the primary test and alternatives.</div>
+        <div class="prompt-example">Example: MSc student avoids applying a t-test when Mann-Whitney U is required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI COMPARISON -->
+<section class="compare-section">
+  <div class="container">
+    <div class="section-label">Bonus 8 — AI Model Guide</div>
+    <h2 class="section-title">ChatGPT vs Claude vs Gemini — which wins each task?</h2>
+    <p class="section-body">The kit includes a complete comparison guide so you use the right model for every research task. Here's a preview:</p>
+
+    <div class="compare-wrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Research Task</th>
+            <th>Claude</th>
+            <th>ChatGPT</th>
+            <th>Gemini</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Writing academic text</td><td><span class="best-badge">★ Best</span></td><td><span class="ok-badge">Good</span></td><td><span class="ok-badge">Adequate</span></td></tr>
+          <tr><td>Data analysis & Python</td><td><span class="ok-badge">Good</span></td><td><span class="best-badge">★ Best (ADA)</span></td><td><span class="ok-badge">Limited</span></td></tr>
+          <tr><td>Literature search</td><td><span class="ok-badge">Improving</span></td><td><span class="ok-badge">Good</span></td><td><span class="best-badge">★ Best</span></td></tr>
+          <tr><td>Long document analysis</td><td><span class="best-badge">★ Best (200K ctx)</span></td><td><span class="ok-badge">Good</span></td><td><span class="ok-badge">Adequate</span></td></tr>
+          <tr><td>Grant & proposal writing</td><td><span class="best-badge">★ Best</span></td><td><span class="ok-badge">Good</span></td><td><span class="ok-badge">Adequate</span></td></tr>
+          <tr><td>Bioinformatics pipelines</td><td><span class="best-badge">★ Best</span></td><td><span class="ok-badge">Good</span></td><td><span class="ok-badge">Limited</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER ROADMAP -->
+<section class="roadmap-section">
+  <div class="container">
+    <div class="section-label">Bonus 7 — Career Roadmap</div>
+    <h2 class="section-title">From undergraduate to professor</h2>
+    <p class="section-body">A 7-stage career guide with milestones, skills to build, and achievements for each level — from your first research project to leading your own group.</p>
+
+    <div class="roadmap-scroll">
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(14,138,138,.4), rgba(14,138,138,.15))">
+          <div class="stage-label">Stage 1</div>
+          <div class="stage-title">Undergraduate</div>
+          <div class="stage-years">Years 1–4</div>
+        </div>
+        <div class="stage-pill-body">Get research experience, find supervisors, learn Python or R, build academic writing skills.</div>
+      </div>
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(30,111,191,.4), rgba(30,111,191,.15))">
+          <div class="stage-label">Stage 2</div>
+          <div class="stage-title">MSc / MRes</div>
+          <div class="stage-years">Years 4–6</div>
+        </div>
+        <div class="stage-pill-body">Independent research project, conference abstract, PhD applications, postgrad statistical skills.</div>
+      </div>
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(108,63,181,.4), rgba(108,63,181,.15))">
+          <div class="stage-label">Stage 3</div>
+          <div class="stage-title">PhD Researcher</div>
+          <div class="stage-years">Years 6–10</div>
+        </div>
+        <div class="stage-pill-body">2–4 first-author papers, international conferences, grant applications, thesis + viva.</div>
+      </div>
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(232,85,61,.4), rgba(232,85,61,.15))">
+          <div class="stage-label">Stage 4</div>
+          <div class="stage-title">Postdoc</div>
+          <div class="stage-years">Years 10–16</div>
+        </div>
+        <div class="stage-pill-body">Independent research identity, fellowship applications, junior supervision, international reputation.</div>
+      </div>
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(46,139,87,.4), rgba(46,139,87,.15))">
+          <div class="stage-label">Stage 5</div>
+          <div class="stage-title">Lecturer / Asst. Professor</div>
+          <div class="stage-years">Years 14–20</div>
+        </div>
+        <div class="stage-pill-body">Research group, major grant funding (R01/ERC), teaching, first PhD students, promotion case.</div>
+      </div>
+      <div class="stage-pill">
+        <div class="stage-pill-header" style="background: linear-gradient(135deg, rgba(14,138,138,.4), rgba(14,138,138,.15))">
+          <div class="stage-label">Stage 6–7</div>
+          <div class="stage-title">Associate → Professor</div>
+          <div class="stage-years">Years 18–25+</div>
+        </div>
+        <div class="stage-pill-body">International reputation, editorial boards, legacy — what will your contribution be remembered for?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section class="bonuses-section">
+  <div class="container">
+    <div class="section-label">8 Bonus Resources</div>
+    <h2 class="section-title">Everything else you need</h2>
+
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-icon">🧬</div>
+        <div>
+          <div class="bonus-label">Bonus 1</div>
+          <div class="bonus-title">50 Bioinformatics AI Prompts</div>
+          <div class="bonus-desc">RNA-seq, GWAS, metagenomics, CRISPR, structural biology, pipeline design and more.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">💊</div>
+        <div>
+          <div class="bonus-label">Bonus 2</div>
+          <div class="bonus-title">50 Drug Discovery AI Prompts</div>
+          <div class="bonus-desc">Target identification, molecular docking, ADMET, virtual screening, IND applications.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🏥</div>
+        <div>
+          <div class="bonus-label">Bonus 3</div>
+          <div class="bonus-title">50 Medical / Clinical AI Prompts</div>
+          <div class="bonus-desc">Clinical trials, EBM appraisal, systematic reviews, case reports, regulatory affairs.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">✅</div>
+        <div>
+          <div class="bonus-label">Bonus 4</div>
+          <div class="bonus-title">Paper Reading Checklist</div>
+          <div class="bonus-desc">Critical appraisal checklist — before, during, and after every paper you read.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">✅</div>
+        <div>
+          <div class="bonus-label">Bonus 5</div>
+          <div class="bonus-title">PhD Productivity Checklist</div>
+          <div class="bonus-desc">Daily, weekly, and milestone habits that distinguish productive PhD researchers.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">✅</div>
+        <div>
+          <div class="bonus-label">Bonus 6</div>
+          <div class="bonus-title">Publication Readiness Checklist</div>
+          <div class="bonus-desc">Pre-submission quality gate — manuscript, statistics, reporting guidelines, admin.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🗺️</div>
+        <div>
+          <div class="bonus-label">Bonus 7</div>
+          <div class="bonus-title">Research Career Roadmap</div>
+          <div class="bonus-desc">7-stage guide from undergraduate to professor — milestones, skills, and achievements.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🤖</div>
+        <div>
+          <div class="bonus-label">Bonus 8</div>
+          <div class="bonus-title">AI Model Comparison Guide</div>
+          <div class="bonus-desc">Task-by-task: ChatGPT vs Claude vs Gemini — which wins each research task and why.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-label">What Researchers Are Saying</div>
+    <h2 class="section-title">From researchers who've used the kit</h2>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"The gap-finder prompt alone saved me 3 days of literature mapping. I found my exact research niche in an afternoon. The grant templates are genuinely rare — most resources just wave at NIH R01s but these actually show you what to write in each section."</div>
+        <div class="testi-author"><strong>PhD Candidate, Biomedical Science</strong> — University of Edinburgh</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"As a bioinformatician, the BioPython toolkit is what sold me. 30 code examples that actually run — BLAST automation, DESeq2 parsing, phylogenetic trees. I've bookmarked half of them. The 50 bioinformatics prompts are equally specific."</div>
+        <div class="testi-author"><strong>Postdoctoral Researcher, Computational Genomics</strong> — ETH Zürich</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"I used the Wellcome Trust template for my early-career fellowship application. The guidance notes explained exactly what reviewers look for in each section. Got shortlisted. The statistical cheat sheet is something I wish had existed in year 1 of my PhD."</div>
+        <div class="testi-author"><strong>Clinical Research Fellow</strong> — Oxford University Hospitals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-label" style="text-align:center">Get Started Today</div>
+    <h2 class="section-title" style="text-align:center">The Research Accelerator Kit</h2>
+
+    <div class="price-box">
+      <div class="big-price">$29</div>
+      <div class="one-time">One-time payment · No subscription · Instant download</div>
+
+      <div class="value-list">
+        <div class="value-item"><span class="check">✓</span> 8 complete modules (106 pages)</div>
+        <div class="value-item"><span class="check">✓</span> 270+ categorised AI prompts</div>
+        <div class="value-item"><span class="check">✓</span> NIH R01, Wellcome Trust & EU Horizon grant templates</div>
+        <div class="value-item"><span class="check">✓</span> Statistical cheat sheet with 10 APA reporting templates</div>
+        <div class="value-item"><span class="check">✓</span> BioPython toolkit — 30 production-ready code examples</div>
+        <div class="value-item"><span class="check">✓</span> 50 Bioinformatics + 50 Drug Discovery + 50 Clinical prompts</div>
+        <div class="value-item"><span class="check">✓</span> Research career roadmap (Undergrad → Professor)</div>
+        <div class="value-item"><span class="check">✓</span> AI model comparison guide (ChatGPT vs Claude vs Gemini)</div>
+        <div class="value-item"><span class="check">✓</span> PDF + Word (.docx) formats included</div>
+        <div class="value-item"><span class="check">✓</span> Free updates when new modules are added</div>
+      </div>
+
+      <a href="#" class="btn-primary" style="width:100%; justify-content:center; font-size:1.1rem; padding:1.1rem 2rem;">
+        Get the Complete Kit — $29 <span class="arrow">→</span>
+      </a>
+
+      <div class="refund-note">
+        <span>30-day full refund guarantee.</span> If this kit isn't useful for your research, get a complete refund — no questions asked.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">What format is the product?</div>
+        <div class="faq-a">A PDF file plus a Word (.docx) file — both included in your download. Compatible with any PDF reader or Word processor on Mac, Windows, iOS, or Android. No special software required.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which AI tools do the prompts work with?</div>
+        <div class="faq-a">All prompts are tested with Claude (Anthropic), ChatGPT (OpenAI), and Gemini (Google). The included AI Model Comparison Guide (Bonus 8) tells you which model is best for each specific task type.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I'm not a bioinformatician — is this still useful for me?</div>
+        <div class="faq-a">Yes. Modules 1, 2, 4, 5, 6, 7, and 8 are relevant to all researchers regardless of field. The bioinformatics and drug discovery content is clearly labelled so you can go straight to what's relevant for your role.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a student discount?</div>
+        <div class="faq-a">Yes — email us with your institutional email address and we'll send you a 40% discount code. At $29 already, this kit is priced to be accessible at any career stage.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I share this with my research group or lab?</div>
+        <div class="faq-a">The licence covers individual use. For group or departmental licences, get in touch — we offer bulk pricing for research groups, labs, and departments.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Will this work for non-STEM research?</div>
+        <div class="faq-a">Most of the kit applies broadly — Module 1 (120+ prompts), Module 2 (literature review), Module 4 (writing templates), and the career roadmap all work equally well for social sciences, humanities, and education research.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>The Research Accelerator Kit &nbsp;·&nbsp; <a href="#pricing">Get the kit</a> &nbsp;·&nbsp; 30-day refund guarantee</p>
+  <p style="margin-top:.5rem">Licensed for individual use · <a href="#">Terms</a></p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <span class="sb-text">Research Accelerator Kit</span>
+  <span class="sb-price">$29</span>
+  <a href="#pricing" class="sb-btn">Get the Kit →</a>
+</div>
+
+</body>
+</html>
